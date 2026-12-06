@@ -10,3 +10,6 @@ Dữ liệu lưu trong trình duyệt (localStorage), không gửi đi đâu.
 
 ## Sao lưu
 Bấm nút Sao lưu ở góc trên bên phải: tải JSON (chỉ số liệu) hoặc ZIP (số liệu và ảnh), và nhập lại từ file JSON hoặc ZIP.
+
+## Logo
+`logo.svg` là logo của app (cũng được nhúng sẵn trong `index.html`).

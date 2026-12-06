@@ -87,18 +87,27 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .chk input{width:22px;height:22px;accent-color:var(--acc)}
 .kvs:empty{display:none}
 .card.off{border-style:dashed}
-.debt.off .t span:last-child{color:var(--mut)}
+.card.debt{--g1:#D64550;--g2:#FFE3E5;--amt:#A5242F}
+.card.asset{--g1:#129A74;--g2:#DDF6EE;--amt:#0B6B50}
+.card.debt.off{--g1:#6B7C86;--g2:#E7EDF0;--amt:#46565F}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .card.debt{--g1:#B3333F;--g2:#3A1F24;--amt:#FFC9CE}:root:not([data-theme="light"]) .card.asset{--g1:#1B9C79;--g2:#173A32;--amt:#A6F0D8}:root:not([data-theme="light"]) .card.debt.off{--g1:#4A5A63;--g2:#22343C;--amt:#C9D6DB}}
+.card .t{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px 14px;border-radius:14px;background:linear-gradient(180deg,var(--g1) 0%,var(--g1) 40%,var(--g2) 75%);box-shadow:0 6px 16px color-mix(in srgb,var(--g1) 35%,transparent)}
+.logo{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(15,76,99,.35))}
+.x{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.card .t span:first-child{color:#fff;max-width:100%;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.card.debt .t span:last-child,.card.asset .t span:last-child{color:var(--amt);font-weight:700;font-size:20px}
 .chip,.st small{--c:#6B7C86;font-size:12px;font-weight:600;padding:3px 11px;border-radius:99px;border:1.5px solid var(--c);color:color-mix(in srgb,var(--c) 72%,var(--ink));background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 3px 10px color-mix(in srgb,var(--c) 32%,transparent)}
-.c1{--c:#E08A00}.c2{--c:#E5604D}.c3{--c:#2F7DE1}.c4{--c:#7A5AF8}.c5{--c:#0E9F8A}.c6{--c:#E0457B}.c7{--c:#6B7C86}.c8{--c:#12A06A}
+.c1{--c:#E08A00}.c2{--c:#E5604D}.c3{--c:#2F7DE1}.c4{--c:#7A5AF8}.c5{--c:#0E9F8A}.c6{--c:#E0457B}.c7{--c:#6B7C86}.c8{--c:#12A06A}.c9{--c:#D64550}
+.chip svg{width:13px;height:13px;vertical-align:-2px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .st small{display:inline-block;font-size:11px;padding:2px 9px}
 .st b{margin-top:10px}
-.st:nth-child(1) small{--c:#2F7DE1}.st:nth-child(2) small{--c:#7A5AF8}.st:nth-child(3) small{--c:#E08A00}
-.tag{border:1.5px solid var(--asset);box-shadow:0 3px 10px color-mix(in srgb,var(--asset) 30%,transparent)}
-.tag.soon{border-color:var(--debt);box-shadow:0 3px 10px color-mix(in srgb,var(--debt) 30%,transparent)}
+.st small{--c:#D64550}
+.tag{--c:#2F7DE1;border:1.5px solid var(--c);color:color-mix(in srgb,var(--c) 72%,var(--ink));background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 3px 10px color-mix(in srgb,var(--c) 32%,transparent)}
+.tag.soon{--c:#D64550;border-color:var(--c);color:color-mix(in srgb,var(--c) 72%,var(--ink));background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 3px 10px color-mix(in srgb,var(--c) 32%,transparent)}
 .kvs{margin-top:14px;display:grid;gap:12px}
-.kv{display:flex;align-items:center;gap:22px;font-size:13px;line-height:1.4}
-.kv .chip{flex:0 0 42%;text-align:center;white-space:normal}
-.kv b{flex:1;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kv{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4}
+.kv .chip{flex:0 0 auto;white-space:nowrap}
+.kv b{flex:1;min-width:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0E1A20}:root:not([data-theme="light"]) .btn.alt{color:var(--acc)}:root:not([data-theme="light"]) .btn.ghost{color:var(--debt)}}
 :root[data-theme="dark"] .btn.alt{color:var(--acc)}:root[data-theme="dark"] .btn.ghost{color:var(--debt)}
@@ -115,7 +124,7 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;st
 </head>
 <body>
 <div class="app">
-<header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h1>Vay & Tài sản</h1><p id="sub"></p></div><button class="btn sm alt" id="bk">Sao lưu</button></header>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:12px"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo Vay và Tài sản"><defs><linearGradient id="lgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F4C63"/><stop offset="1" stop-color="#12A07A"/></linearGradient><linearGradient id="lgc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#lgt)"/><path d="M12 30 29 15l17 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 28.5V46h24V28.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><circle cx="44" cy="44" r="12" fill="url(#lgc)" stroke="#0F4C63" stroke-width="3"/><text x="44" y="49.5" text-anchor="middle" font-size="15" font-weight="700" fill="#0F4C63" font-family="system-ui,sans-serif">₫</text></svg><div><h1>Vay & Tài sản</h1><p id="sub"></p></div></div><button class="btn sm alt" id="bk">Sao lưu</button></header>
 <main>
 <section class="view on" id="v0"></section>
 <section class="view" id="v1"></section>
@@ -175,8 +184,8 @@ function rLoans(){
  $('#addL').onclick=()=>openSheet('loan');$$('#v1 .card').forEach(c=>c.onclick=()=>openSheet('loan',c.dataset.id))}
 function rAssets(){
  $('#v2').innerHTML=`<div class="sum"><div><small style="color:var(--mut)">Tổng tài sản</small><br><b>${fmt(A())}</b>${S.assets.some(a=>a.future!=null)?`<br><small style="color:var(--mut)">Dự kiến tương lai: ${fmt(sum(S.assets,a=>a.future!=null?a.future:a.value))}</small>`:''}</div><button class="btn" id="addA">Thêm tài sản</button></div>`+
- (S.assets.length?S.assets.map(a=>`<button class="card asset" data-id="${a.id}"><div class="t"><span>${esc(a.name)}</span><span>${fmt(a.value)}</span></div><div class="kvs">${a.future!=null?kv('Giá hiện tại',fmt(a.value))+kv('Giá dự kiến tương lai',fmt(a.future))+kv('Chênh lệch dự kiến',gain(a)):''}${a.note?kv('Ghi chú',esc(a.note)):''}</div></button>`).join(''):'<div class="empty"><p>Chưa có tài sản nào. Bấm “Thêm tài sản” để bắt đầu.</p></div>');
- $('#addA').onclick=()=>openSheet('asset');$$('#v2 .card').forEach(c=>c.onclick=()=>openSheet('asset',c.dataset.id))}
+ (S.assets.length?S.assets.map(a=>`<button class="card asset" data-id="${a.id}"><div class="t"><span>${esc(cap(a.name))}</span><span>${fmt(a.value)}</span></div><div class="kvs">${a.future!=null?kv('Giá hiện tại',fmt(a.value))+kv('Giá dự kiến tương lai',fmt(a.future))+kv('Chênh lệch dự kiến',gain(a)):''}${a.note?kv('Ghi chú',esc(a.note)):''}</div></button>`).join(''):'<div class="empty"><p>Chưa có tài sản nào. Bấm “Thêm tài sản” để bắt đầu.</p></div>');
+ $('#addA').onclick=()=>openSheet('asset');$$('#v2 .card').forEach(c=>c.onclick=()=>openDetail(c.dataset.id))}
 const R=[rOv,rLoans,rAssets,()=>{}];
 let cur=0;
 function go(i){const dx=(i>cur?1:-1)*28;cur=i;$$('.view').forEach((v,k)=>{v.classList.toggle('on',k==i);if(k==i)v.style.setProperty('--dx',dx+'px')});$('#pill').style.transform=`translateX(${i*100}%)`;$$('nav button').forEach((b,k)=>b.setAttribute('aria-current',k==i));R[i]();scrollTo(0,0)}
@@ -189,7 +198,7 @@ function openSheet(kind,id){
  $('#sheet').innerHTML=`<div class="grab"></div><h2>${id?'Sửa':'Thêm'} ${L?'khoản vay':'tài sản'}</h2>`+F[kind].map(f=>`<label>${f[1]}<span class="in"><input id="f_${f[0]}" type="${f[3]=='₫'?'text':f[2]}" ${f[3]=='₫'?'inputmode="numeric" class="money" autocomplete="off"':f[2]=='number'?'inputmode="decimal" step="any" min="0"':''} value="${f[3]=='₫'&&it[f[0]]!=null?Number(it[f[0]]).toLocaleString('vi-VN'):esc(it[f[0]]??'')}"><b>${f[3]||''}</b></span>${f[3]=='₫'?'<small class="hint"></small>':''}</label>`).join('')+(L?`<label class="chk"><input id="f_count" type="checkbox" ${it.count===false?'':'checked'}><span>Tính vào khoản vay</span></label><p class="note" style="margin:-4px 0 14px">Bỏ tích nếu là khoản anh em cho mượn, không lãi, không cần trả gấp. Khoản này vẫn được lưu nhưng không tính vào tổng nợ, tiền trả hàng tháng và nhắc hạn. Lãi suất, tiền trả và ngày trả có thể để trống.</p><div class="ph"><label style="margin-bottom:8px">Ảnh đính kèm (chọn được nhiều ảnh)</label><div class="thumbs" id="thumbs"></div><label class="btn sm alt up">Chọn ảnh<input id="f_img" type="file" accept="image/*" multiple hidden></label></div>`:'')+`<p class="err" id="err"></p><div class="row"><button class="btn" id="ok">Lưu</button>${id?'<button class="btn ghost" id="del">Xóa</button>':''}</div>`;
  $('#scrim').classList.add('on');$('#sheet').classList.add('on');ST={add:[],keep:(it.imgs||[]).slice(),orig:(it.imgs||[]).slice()};$$('#sheet .money').forEach(hint);if(L)initPh();
  $('#ok').onclick=()=>{const o={id:it.id||uid()};if(L){o.imgs=ST.keep.slice();o.count=$('#f_count').checked}
-  for(const f of F[kind]){let v=$('#f_'+f[0]).value.trim();if(f[3]=='₫')v=v.replace(/\D/g,'');if(f[2]=='text'){if(!v&&!f[4])return $('#err').textContent='Nhập '+f[1].toLowerCase()+'.';o[f[0]]=v}else if(!v&&(f[4]||(L&&!$('#f_count').checked&&['rate','monthly','day'].includes(f[0])))){o[f[0]]=null}else{const n=parseFloat(v);if(isNaN(n)||n<0)return $('#err').textContent='Nhập '+f[1].toLowerCase()+' là số không âm.';o[f[0]]=n}}
+  for(const f of F[kind]){let v=$('#f_'+f[0]).value.trim();if(f[3]=='₫')v=v.replace(/\D/g,'');if(f[2]=='text'){if(!v&&!f[4])return $('#err').textContent='Nhập '+f[1].toLowerCase()+'.';o[f[0]]=(f[0]=='name'&&!L)?cap(v):v}else if(!v&&(f[4]||(L&&!$('#f_count').checked&&['rate','monthly','day'].includes(f[0])))){o[f[0]]=null}else{const n=parseFloat(v);if(isNaN(n)||n<0)return $('#err').textContent='Nhập '+f[1].toLowerCase()+' là số không âm.';o[f[0]]=n}}
   if(L&&o.day!=null&&(o.day<1||o.day>31))return $('#err').textContent='Ngày trả phải từ 1 đến 31.';
   if(L&&o.day!=null)o.day=Math.round(o.day);
   const i=list.findIndex(x=>x.id==o.id);i>=0?list[i]=o:list.push(o);if(L){ST.orig.filter(x=>!ST.keep.includes(x)).concat(ST.add.filter(x=>!ST.keep.includes(x))).forEach(delImg);ST.add=[]}save();closeSheet();R[cur]()};
@@ -204,9 +213,12 @@ function calc(){const p=parseFloat($('#c_p').value.replace(/\D/g,'')),i=parseFlo
  else{$('#r_m').textContent='–';$('#r_y').textContent='–';$('#r_n').textContent='Nhập số tiền vay và tiền lãi để xem kết quả. Lãi 1 năm = lãi 1 tháng × 12.'}}
 $('#c_p').oninput=$('#c_i').oninput=calc;
 let ST=null;
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const gain=a=>{const d=a.future-a.value,p=a.value>0?d/a.value*100:null,s=d>=0?'+':'−';return '<span style="color:'+(d>=0?'var(--asset)':'var(--debt)')+'">'+s+fmt(Math.abs(d))+(p!=null?' ('+s+pct(Math.abs(p))+')':'')+'</span>'};
-const KC={'Lãi suất':1,'Lãi mỗi tháng (ước tính)':2,'Trả hàng tháng':3,'Trả hàng năm':4,'Ngày trả':5,'Ảnh đính kèm':6,'Ghi chú':7,'Giá hiện tại':8,'Giá dự kiến tương lai':4,'Chênh lệch dự kiến':1};
-const kv=(a,b)=>`<div class="kv"><span class="chip c${KC[a]||7}">${a}</span><b>${b}</b></div>`;
+const KC={'Lãi suất':1,'Trả hàng tháng':9,'Trả hàng năm':9,'Ngày trả':3,'Ảnh đính kèm':7,'Ghi chú':7,'Giá hiện tại':8,'Giá dự kiến tương lai':8};
+const OUT='<path d="M7 17 17 7M9 7h8v8"/>',MON='<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4.5"/>';
+const IC={'Lãi suất':'<path d="M18 6 6 18"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/>','Trả hàng tháng':OUT,'Trả hàng năm':OUT,'Ngày trả':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>','Ảnh đính kèm':'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>','Ghi chú':'<path d="M6 4h12v16H6zM9 9h6M9 13h6"/>','Giá hiện tại':MON,'Giá dự kiến tương lai':MON};
+const kv=(a,b)=>{const g=a=='Chênh lệch dự kiến',neg=g&&String(b).includes('\u2212'),k=g?(neg?9:8):(KC[a]||7),p=g?(neg?'<path d="M4 8l6 6 4-4 6 7"/>':'<path d="M4 16l6-6 4 4 6-7"/>'):(IC[a]||'');return `<div class="kv"><span class="chip c${k}">${p?'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>':''}${a}</span><b>${b}</b></div>`};
 const dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('lvts',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
 dbp.catch(()=>{});
 const idb=(m,f)=>dbp.then(db=>new Promise((res,rej)=>{const t=db.transaction('img',m),r=f(t.objectStore('img'));t.oncomplete=()=>res(r.result);t.onerror=()=>rej(t.error)}));
@@ -240,6 +252,12 @@ async function impt(f){try{let d,im={};
 function hint(t){const n=+t.value.replace(/\D/g,''),h=t.closest('label').querySelector('.hint'),f=(x,u)=>'≈ '+(x).toLocaleString('vi-VN',{maximumFractionDigits:2})+' '+u;if(h)h.textContent=n>=1e9?f(n/1e9,'tỷ'):n>=1e6?f(n/1e6,'triệu'):n>=1e3?f(n/1e3,'nghìn'):''}
 function fmtInput(t){const d=t.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,15),b=t.value.slice(0,t.selectionStart).replace(/\D/g,'').length;t.value=d?Number(d).toLocaleString('vi-VN'):'';let p=0,c=0;while(p<t.value.length&&c<b){if(/\d/.test(t.value[p]))c++;p++}try{t.setSelectionRange(p,p)}catch(e){}hint(t)}
 document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('money'))fmtInput(e.target)});
+function openDetail(id){const a=S.assets.find(x=>x.id==id);if(!a)return;ST=null;
+ $('#sheet').innerHTML=`<div class="grab"></div><button class="x" id="dx" aria-label="Đóng">×</button><h2>Chi tiết tài sản</h2><div class="card asset" style="cursor:default;margin-bottom:14px"><div class="t"><span>${esc(cap(a.name))}</span><span>${fmt(a.value)}</span></div></div><div class="kvs" style="margin-top:0">${kv('Giá hiện tại',fmt(a.value))}${a.future!=null?kv('Giá dự kiến tương lai',fmt(a.future))+kv('Chênh lệch dự kiến',gain(a)):''}${kv('Ghi chú',a.note?esc(a.note):'Chưa có')}</div><div class="row" style="margin-top:22px"><button class="btn" id="de">Sửa</button></div>`;
+ $('#scrim').classList.add('on');$('#sheet').classList.add('on');
+ $('#dx').onclick=closeSheet;$('#de').onclick=()=>openSheet('asset',id)}
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='f_name'&&!$('#f_count')&&t.value&&t.value[0]!==t.value[0].toUpperCase()){const p=t.selectionStart;t.value=cap(t.value);try{t.setSelectionRange(p,p)}catch(x){}}});
+try{document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString($('.logo')))+'">')}catch(e){}
 $('#bk').onclick=openBk;
 rOv();rLoans();rAssets();
 </script>
