@@ -13,3 +13,12 @@ Bấm nút Sao lưu ở góc trên bên phải: tải JSON (chỉ số liệu) h
 
 ## Logo
 `logo.svg` là logo của app (cũng được nhúng sẵn trong `index.html`).
+
+## Cài ra màn hình iPhone
+Chỉ cài được sau khi web chạy trên GitHub Pages (địa chỉ https).
+1. Mở https://soluapick.github.io/laivayvataisan/ bằng Chrome (hoặc Safari) trên iPhone.
+2. Bấm nút Chia sẻ, chọn "Thêm vào Màn hình chính" (Add to Home Screen), rồi bấm Thêm.
+3. Mở app từ biểu tượng mới ở màn hình chính, app chạy toàn màn hình và dùng được cả khi mất mạng.
+
+Các file cần up cùng nhau: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `logo.svg`.
+Khi sửa `index.html`, đổi `V='lvts-v1'` trong `sw.js` thành `lvts-v2` để máy nhận bản mới.

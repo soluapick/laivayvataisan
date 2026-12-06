@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vay & Tài sản</title>
+<meta name="theme-color" content="#0F4C63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vay & Tài sản">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#EDF2F4;--card:#fff;--ink:#12303B;--mut:#5F7480;--line:#D9E3E8;--debt:#C93440;--debt2:#FBE4E6;--asset:#0E7A5E;--asset2:#DDF3EC;--acc:#1B5E7A;color-scheme:light}
@@ -258,6 +265,7 @@ function openDetail(id){const a=S.assets.find(x=>x.id==id);if(!a)return;ST=null;
  $('#dx').onclick=closeSheet;$('#de').onclick=()=>openSheet('asset',id)}
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='f_name'&&!$('#f_count')&&t.value&&t.value[0]!==t.value[0].toUpperCase()){const p=t.selectionStart;t.value=cap(t.value);try{t.setSelectionRange(p,p)}catch(x){}}});
 try{document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString($('.logo')))+'">')}catch(e){}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 $('#bk').onclick=openBk;
 rOv();rLoans();rAssets();
 </script>
