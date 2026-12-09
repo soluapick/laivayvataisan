@@ -21,4 +21,4 @@ Chỉ cài được sau khi web chạy trên GitHub Pages (địa chỉ https).
 3. Mở app từ biểu tượng mới ở màn hình chính, app chạy toàn màn hình và dùng được cả khi mất mạng.
 
 Các file cần up cùng nhau: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `logo.svg`.
-Khi sửa `index.html`, tăng số phiên bản trong `sw.js` (hiện là `V='lvts-v10'`, đổi thành `lvts-v11`, rồi v12...) để máy nhận bản mới.
+Khi sửa `index.html`, tăng số phiên bản trong `sw.js` (hiện là `V='lvts-v17'`, đổi thành `lvts-v18`, rồi v19...) để máy nhận bản mới.
