@@ -21,14 +21,14 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-.app{max-width:480px;margin:0 auto;padding:20px 16px 130px}
+.app{max-width:480px;margin:0 auto;padding:20px 16px 150px}
 header{margin-bottom:16px}
 h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
 #sub{color:var(--mut);font-size:13px}
 .view{display:none}
 .view.on{display:block;animation:in .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateX(var(--dx,0))}}
-.hero{background:#0F4C63;color:#fff;border-radius:28px;padding:22px 20px;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#1E3A8A,#3B82F6);color:#fff;border-radius:28px;padding:22px 20px;margin-bottom:16px;box-shadow:0 12px 28px rgba(30,58,138,.35)}
 .hero small{display:block;opacity:.8;font-size:13px;margin-bottom:6px}
 .hero .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 24px;font-variant-numeric:tabular-nums}
 .bar{margin-top:16px}
@@ -73,13 +73,17 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
 .res b{font-size:26px;font-variant-numeric:tabular-nums}
 .res div:first-child b{color:var(--asset)}.res div:last-child b{color:var(--debt)}
 .note{font-size:12px;color:var(--mut);margin-top:12px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
-.navin{max-width:480px;margin:auto;display:flex;position:relative}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(456px,calc(100% - 24px));background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:6px;box-shadow:0 12px 32px rgba(18,48,59,.2);z-index:5}
+.navin{display:flex;position:relative}
 .pill{position:absolute;top:0;left:0;width:25%;height:100%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.pill::before{content:"";position:absolute;inset:0 8px;background:var(--bg);border-radius:16px}
-nav button{flex:1;position:relative;background:none;border:0;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);cursor:pointer;transition:color .2s}
-nav button[aria-current="true"]{color:var(--acc);font-weight:600}
-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill::before{content:"";position:absolute;inset:0 3px;background:color-mix(in srgb,var(--tc,#3B6FE0) 14%,transparent);border-radius:22px;transition:background .3s}
+nav button{flex:1;position:relative;background:none;border:0;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:4px;color:color-mix(in srgb,var(--tc) 70%,var(--mut));cursor:pointer;transition:transform .2s}
+nav button:active{transform:scale(.94)}
+.nl{font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--tc) 11%,transparent);color:color-mix(in srgb,var(--tc) 85%,var(--ink));transition:all .25s}
+nav button[aria-current="true"]{color:var(--tc)}
+nav button[aria-current="true"] .nl{background:var(--tc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--tc) 45%,transparent)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+nav button[aria-current="true"] svg{transform:translateY(-1px) scale(1.12)}
 .scrim{position:fixed;inset:0;background:rgba(8,20,26,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:10}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:11;max-height:90%;overflow-y:auto}
@@ -95,7 +99,10 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .kvs:empty{display:none}
 .card.off{border-style:dashed}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid .card{margin-bottom:0;padding:8px}
+.grid .card{margin-bottom:0;padding:8px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.drag-src{opacity:.3}
+.dragwrap{position:fixed!important;display:block!important;z-index:40;pointer-events:none;margin:0}
+.dragwrap .card{height:100%;transform:scale(1.06) rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:none}
 .grid .card .t{padding:10px 12px 12px;gap:6px;height:100%}
 .grid .card .t span:first-child{font-size:14px}
 .grid .card.debt .t span:last-child,.grid .card.asset .t span:last-child{font-size:16px}
@@ -105,13 +112,30 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .donut .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .donut .mid small{margin:0 0 4px}
 .dbig{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
-.fab{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#0F4C63,#12A07A);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,76,99,.4);z-index:6;cursor:pointer;transition:transform .2s}
+.fab{position:fixed;right:18px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#0F4C63,#12A07A);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,76,99,.4);z-index:6;cursor:pointer;transition:transform .2s}
 .fab:active{transform:scale(.92)}
 .fab svg{width:26px;height:26px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
 .fab.off{display:none}
 .pngp{width:100%;border-radius:16px;display:block;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .btn svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #c_share,#c_png{white-space:nowrap;padding:12px 8px}
+.sumc{--g1:#B3333F;--g2:#E5604D;position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 16px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 12px 28px color-mix(in srgb,var(--g1) 38%,transparent)}
+.sumc.asset{--g1:#0B6B52;--g2:#18B68A}
+.sumc.calcc{--g1:#5B34C8;--g2:#A06BF5}
+.sumc::after{content:"";position:absolute;right:-46px;top:-46px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.sumc>*{position:relative;z-index:1}
+.sumc .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sumc .lab{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;opacity:.92}
+.sumc .lab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sumc .addb{border:0;background:rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:13px;border-radius:99px;padding:8px 14px;white-space:nowrap;cursor:pointer;transition:transform .15s}
+.sumc .addb:active{transform:scale(.94)}
+.sumc .big{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:10px 0 14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sumc .sub{background:rgba(0,0,0,.16);border-radius:16px;padding:12px 14px}
+.sumc .row2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+.sumc .row2 b{font-size:17px;font-variant-numeric:tabular-nums}
+.sumc .pb{height:6px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}
+.sumc .pb i{display:block;height:100%;width:0;border-radius:99px;background:#fff;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.sumc .cap{font-size:12px;opacity:.9;margin-top:6px}
 #paycard .kv{cursor:pointer}#paycard .kv b::after{content:" \203A";color:var(--mut);font-weight:400}
 .ptabs{display:flex;gap:6px;margin:4px 0 14px;background:var(--bg);padding:4px;border-radius:14px}
 .ptabs button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:600;color:var(--mut);cursor:pointer;transition:all .2s}
@@ -172,6 +196,7 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;st
 <section class="view" id="v1"></section>
 <section class="view" id="v2"></section>
 <section class="view" id="v3">
+<div class="sumc calcc"><div class="top"><span class="lab"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg>Tiền lãi 1 năm</span></div><div class="big" id="cs_big">0 ₫</div><div class="sub"><div class="row2"><span>Tiền lãi 1 tháng</span><b id="cs_m">0 ₫</b></div><div class="row2" style="margin-top:8px"><span>Số tiền vay</span><b id="cs_p">0 ₫</b></div></div></div>
 <div class="calc">
 <label>Số tiền vay<span class="in"><input id="c_p" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="100.000.000"><b>₫</b></span><small class="hint"></small></label>
 <label>Tiền lãi trong 1 tháng<span class="in"><input id="c_i" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="2.000.000"><b>₫</b></span><small class="hint"></small></label>
@@ -183,10 +208,10 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;st
 </main>
 </div>
 <nav><div class="navin"><i class="pill" id="pill"></i>
-<button aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tổng quan</button>
-<button><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M7 15h3"/></svg>Vay nợ</button>
-<button><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg>Tài sản</button>
-<button><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M18 5L6 19"/></svg>Tính lãi</button>
+<button aria-current="true" style="--tc:#3B6FE0"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="nl">Tổng quan</span></button>
+<button style="--tc:#D64550"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M7 15h3"/></svg><span class="nl">Vay nợ</span></button>
+<button style="--tc:#12A06A"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg><span class="nl">Tài sản</span></button>
+<button style="--tc:#7A4FE0"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M18 5L6 19"/></svg><span class="nl">Tính lãi</span></button>
 </div></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <button class="fab" id="fab" aria-label="Thêm mới"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -223,16 +248,16 @@ function rOv(){
  ${due.length?'<h2>Sắp đến hạn trả</h2>'+due.map(x=>`<div class="due" data-id="${x.l.id}" style="cursor:pointer"><div><b>${esc(cap(x.l.name))}</b><small>${x.d.toLocaleDateString('vi-VN',{day:'numeric',month:'numeric'})} · ${fmt(x.l.monthly)}</small></div><span class="tag ${x.days<=3?'soon':''}">${dtxt(x.days)}</span></div>`).join(''):''}`;
  countUp($('#net'),net);grow();$$('#paycard .kv').forEach((r,i)=>r.onclick=()=>openPay(i));$$('#v0 .due').forEach(d=>d.onclick=()=>openLoanDetail(d.dataset.id))}
 function rLoans(){
- $('#v1').innerHTML=`<div class="sum"><div><small style="color:var(--mut)">Tổng vay tối đa</small><br><b>${fmt(D()+FAM())}</b><br><small style="color:var(--mut);display:inline-block;margin-top:10px">Vay chịu lãi</small><br><b>${fmt(D())}</b></div><button class="btn" id="addL">Thêm khoản vay</button></div>`+
- (S.loans.length?'<div class="grid">'+S.loans.map(l=>`<button class="card debt${l.count===false?' off':''}" data-id="${l.id}"><div class="t"><span>${esc(cap(l.name))}</span><span>${short(l.principal)}</span></div></button>`).join('')+'</div>':'<div class="empty"><p>Chưa có khoản vay nào. Bấm “Thêm khoản vay” để bắt đầu.</p></div>');
- $('#addL').onclick=()=>openSheet('loan');$$('#v1 .card').forEach(c=>c.onclick=()=>openLoanDetail(c.dataset.id))}
+ $('#v1').innerHTML=`<div class="sumc loan"><div class="top"><span class="lab"><svg viewBox="0 0 24 24">${OUT}</svg>Tổng vay tối đa</span><button class="addb" id="addL">+ Thêm khoản vay</button></div><div class="big">${fmt(D()+FAM())}</div><div class="sub"><div class="row2"><span>Vay chịu lãi</span><b>${fmt(D())}</b></div><div class="pb"><i data-w="${D()+FAM()>0?D()/(D()+FAM())*100:0}%"></i></div><div class="cap">${pct(D()+FAM()>0?D()/(D()+FAM())*100:0)} tổng vay tối đa</div></div></div>`+
+ (S.loans.length>1?'<p class="note" style="margin:-4px 2px 10px">Nhấn giữ một ô rồi kéo để đổi thứ tự.</p>':'')+(S.loans.length?'<div class="grid">'+S.loans.map(l=>`<button class="card debt${l.count===false?' off':''}" data-id="${l.id}"><div class="t"><span>${esc(cap(l.name))}</span><span>${short(l.principal)}</span></div></button>`).join('')+'</div>':'<div class="empty"><p>Chưa có khoản vay nào. Bấm “Thêm khoản vay” để bắt đầu.</p></div>');
+ $('#addL').onclick=()=>openSheet('loan');$$('#v1 .card').forEach(c=>c.onclick=()=>openLoanDetail(c.dataset.id));grow();enableSort($('#v1 .grid'),S.loans,rLoans)}
 function rAssets(){
- $('#v2').innerHTML=`<div class="sum"><div><small style="color:var(--mut)">Tổng tài sản</small><br><b>${fmt(A())}</b>${S.assets.some(a=>a.future!=null)?`<br><small style="color:var(--mut)">Dự kiến tương lai: ${fmt(sum(S.assets,a=>a.future!=null?a.future:a.value))}</small>`:''}</div><button class="btn" id="addA">Thêm tài sản</button></div>`+
- (S.assets.length?'<div class="grid">'+S.assets.map(a=>`<button class="card asset" data-id="${a.id}"><div class="t"><span>${esc(cap(a.name))}</span><span>${short(a.value)}</span></div></button>`).join('')+'</div>':'<div class="empty"><p>Chưa có tài sản nào. Bấm “Thêm tài sản” để bắt đầu.</p></div>');
- $('#addA').onclick=()=>openSheet('asset');$$('#v2 .card').forEach(c=>c.onclick=()=>openDetail(c.dataset.id))}
+ $('#v2').innerHTML=`<div class="sumc asset"><div class="top"><span class="lab"><svg viewBox="0 0 24 24">${MON}</svg>Tổng tài sản</span><button class="addb" id="addA">+ Thêm tài sản</button></div><div class="big">${fmt(A())}</div><div class="sub">${S.assets.some(a=>a.future!=null)?(()=>{const f=sum(S.assets,a=>a.future!=null?a.future:a.value),v=A(),d=f-v;return '<div class="row2"><span>Dự kiến tương lai</span><b>'+fmt(f)+'</b></div><div class="cap">'+(d>=0?'Tăng ':'Giảm ')+fmt(Math.abs(d))+(v>0?' · '+(d>=0?'+':'−')+pct(Math.abs(d)/v*100):'')+'</div>'})():'<div class="row2"><span>Số tài sản</span><b>'+S.assets.length+'</b></div>'}</div></div>`+
+ (S.assets.length>1?'<p class="note" style="margin:-4px 2px 10px">Nhấn giữ một ô rồi kéo để đổi thứ tự.</p>':'')+(S.assets.length?'<div class="grid">'+S.assets.map(a=>`<button class="card asset" data-id="${a.id}"><div class="t"><span>${esc(cap(a.name))}</span><span>${short(a.value)}</span></div></button>`).join('')+'</div>':'<div class="empty"><p>Chưa có tài sản nào. Bấm “Thêm tài sản” để bắt đầu.</p></div>');
+ $('#addA').onclick=()=>openSheet('asset');$$('#v2 .card').forEach(c=>c.onclick=()=>openDetail(c.dataset.id));enableSort($('#v2 .grid'),S.assets,rAssets)}
 const R=[rOv,rLoans,rAssets,()=>{}];
 let cur=0;
-function go(i){const dx=(i>cur?1:-1)*28;cur=i;$$('.view').forEach((v,k)=>{v.classList.toggle('on',k==i);if(k==i)v.style.setProperty('--dx',dx+'px')});$('#pill').style.transform=`translateX(${i*100}%)`;$$('nav button').forEach((b,k)=>b.setAttribute('aria-current',k==i));R[i]();$('#fab').classList.toggle('off',i==3);scrollTo(0,0)}
+function go(i){const dx=(i>cur?1:-1)*28;cur=i;$$('.view').forEach((v,k)=>{v.classList.toggle('on',k==i);if(k==i)v.style.setProperty('--dx',dx+'px')});$('#pill').style.transform=`translateX(${i*100}%)`;$('#pill').style.setProperty('--tc',['#3B6FE0','#D64550','#12A06A','#7A4FE0'][i]);$$('nav button').forEach((b,k)=>b.setAttribute('aria-current',k==i));R[i]();$('#fab').classList.toggle('off',i==3);scrollTo(0,0)}
 $$('nav button').forEach((b,k)=>b.onclick=()=>k!=cur&&go(k));
 
 const F={loan:[['name','Tên khoản vay','text'],['principal','Dư nợ gốc','number','₫'],['rate','Lãi suất','number','%/năm'],['monthly','Tiền trả hàng tháng','number','₫'],['day','Ngày trả hàng tháng (1–31)','number',''],['note','Ghi chú (không bắt buộc)','text','',1]],
@@ -255,7 +280,8 @@ function demo(){S={loans:[{id:uid(),name:'Vay ngân hàng mua xe',principal:1800
 function calc(){const p=parseFloat($('#c_p').value.replace(/\D/g,'')),i=parseFloat($('#c_i').value.replace(/\D/g,''));
  if(p>0&&i>=0){const m=i/p*100;$('#r_m').textContent=pct(m);$('#r_y').textContent=pct(m*12);$('#r_n').textContent='Tiền lãi 1 năm khoảng '+fmt(i*12)+'. Lãi 1 năm = lãi 1 tháng × 12.'}
  else{$('#r_m').textContent='–';$('#r_y').textContent='–';$('#r_n').textContent='Nhập số tiền vay và tiền lãi để xem kết quả. Lãi 1 năm = lãi 1 tháng × 12.'}}
-$('#c_p').oninput=$('#c_i').oninput=calc;
+function csum(){const p=parseFloat($('#c_p').value.replace(/\D/g,''))||0,i=parseFloat($('#c_i').value.replace(/\D/g,''))||0;$('#cs_big').textContent=fmt(i*12);$('#cs_m').textContent=fmt(i);$('#cs_p').textContent=fmt(p)}
+$('#c_p').oninput=$('#c_i').oninput=()=>{calc();csum()};
 let ST=null;
 const cap=s=>s?s.replace(/(^|\s)(\S)/gu,(m,a,b)=>a+b.toUpperCase()):s;
 const gain=a=>{const d=a.future-a.value,p=a.value>0?d/a.value*100:null,s=d>=0?'+':'−';return '<span style="color:'+(d>=0?'var(--asset)':'var(--debt)')+'">'+s+fmt(Math.abs(d))+(p!=null?' ('+s+pct(Math.abs(p))+')':'')+'</span>'};
@@ -358,6 +384,33 @@ function showPng({blob,name,file,url}){
  $('#pshare').onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Tính lãi vay'});else dl(blob,name)}catch(e){}};
  $('#pdl').onclick=()=>dl(blob,name)}
 $('#c_png').onclick=calcPng;$('#c_share').onclick=quickShare;
+let noClick=0;
+document.addEventListener('click',e=>{if(Date.now()<noClick){e.stopPropagation();e.preventDefault()}},true);
+function enableSort(grid,arr,rerender){
+ if(!grid)return;const cards=[...grid.children];if(cards.length<2)return;
+ cards.forEach(card=>{
+  let timer=0,sx=0,sy=0,px=0,py=0,on=false,wrap,rects,order,off,raf=0;
+  const pt=e=>{const t=e.touches?(e.touches[0]||e.changedTouches[0]):e;return{x:t.clientX,y:t.clientY}};
+  const place=()=>cards.forEach(c=>{const i=order.indexOf(c),o=cards.indexOf(c),dx=rects[i].l-rects[o].l,dy=rects[i].t-rects[o].t;c.style.transform=dx||dy?'translate('+dx+'px,'+dy+'px)':''});
+  const move=()=>{wrap.style.left=px-off.x+'px';wrap.style.top=py-off.y+'px';
+   const gx=px+scrollX,gy=py+scrollY,k=rects.findIndex(r=>gx>=r.l&&gx<=r.l+r.w&&gy>=r.t&&gy<=r.t+r.h),cur=order.indexOf(card);
+   if(k>=0&&k!==cur){order.splice(cur,1);order.splice(k,0,card);place()}};
+  const loop=()=>{if(!on)return;if(py<90)scrollBy(0,-12);else if(py>innerHeight-130)scrollBy(0,12);move();raf=requestAnimationFrame(loop)};
+  const begin=()=>{on=true;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+   rects=cards.map(c=>{const r=c.getBoundingClientRect();return{l:r.left+scrollX,t:r.top+scrollY,w:r.width,h:r.height}});order=cards.slice();
+   const r=card.getBoundingClientRect();off={x:sx-r.left,y:sy-r.top};
+   wrap=document.createElement('div');wrap.className='grid dragwrap';wrap.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+   const cl=card.cloneNode(true);cl.classList.remove('drag-src');wrap.appendChild(cl);document.body.appendChild(wrap);
+   card.classList.add('drag-src');cards.forEach(c=>c.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)');loop()};
+  const end=()=>{clearTimeout(timer);if(!on)return;on=false;cancelAnimationFrame(raf);wrap.remove();noClick=Date.now()+450;
+   const ids=order.map(c=>c.dataset.id);arr.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));save();rerender()};
+  const down=e=>{const p=pt(e);sx=px=p.x;sy=py=p.y;clearTimeout(timer);timer=setTimeout(begin,380)};
+  const mv=e=>{const p=pt(e);if(!on){if(Math.hypot(p.x-sx,p.y-sy)>10)clearTimeout(timer);return}if(e.cancelable)e.preventDefault();px=p.x;py=p.y};
+  card.addEventListener('touchstart',down,{passive:true});card.addEventListener('touchmove',mv,{passive:false});
+  card.addEventListener('touchend',end);card.addEventListener('touchcancel',end);
+  card.addEventListener('contextmenu',e=>e.preventDefault());
+  card.addEventListener('mousedown',e=>{if(e.button)return;down(e);const m=ev=>mv(ev),u=()=>{document.removeEventListener('mousemove',m);document.removeEventListener('mouseup',u);end()};document.addEventListener('mousemove',m);document.addEventListener('mouseup',u)});
+ })}
 $('#bk').onclick=openBk;
 rOv();rLoans();rAssets();
 </script>
