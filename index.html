@@ -21,7 +21,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-.app{max-width:480px;margin:0 auto;padding:20px 16px 150px}
+.app{max-width:480px;margin:0 auto;padding:20px 16px 130px}
 header{margin-bottom:16px}
 h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
 #sub{color:var(--mut);font-size:13px}
@@ -73,8 +73,8 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
 .res b{font-size:26px;font-variant-numeric:tabular-nums}
 .res div:first-child b{color:var(--asset)}.res div:last-child b{color:var(--debt)}
 .note{font-size:12px;color:var(--mut);margin-top:12px}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(456px,calc(100% - 24px));background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:6px;box-shadow:0 12px 32px rgba(18,48,59,.2);z-index:5}
-.navin{display:flex;position:relative}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:24px 24px 0 0;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(18,48,59,.12);z-index:5}
+.navin{display:flex;position:relative;max-width:480px;margin:auto}
 .pill{position:absolute;top:0;left:0;width:25%;height:100%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .pill::before{content:"";position:absolute;inset:0 3px;background:color-mix(in srgb,var(--tc,#3B6FE0) 14%,transparent);border-radius:22px;transition:background .3s}
 nav button{flex:1;position:relative;background:none;border:0;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:4px;color:color-mix(in srgb,var(--tc) 70%,var(--mut));cursor:pointer;transition:transform .2s}
@@ -86,8 +86,12 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;st
 nav button[aria-current="true"] svg{transform:translateY(-1px) scale(1.12)}
 .scrim{position:fixed;inset:0;background:rgba(8,20,26,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:10}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:11;max-height:90%;overflow-y:auto}
-.sheet.on{transform:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(110%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s linear .4s;z-index:11;max-height:90%;overflow-y:auto}
+.sheet.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s}
+body{-webkit-overflow-scrolling:touch}
+nav,.fab{will-change:transform}
+.grid .card .t{box-shadow:0 4px 10px color-mix(in srgb,var(--g1) 30%,transparent)}
+.due{content-visibility:auto;contain-intrinsic-size:auto 72px}
 .grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 14px}
 .sheet h2{margin-top:0}
 .row{display:flex;gap:10px;margin-top:6px}.row .btn{flex:1}
@@ -112,7 +116,7 @@ nav button[aria-current="true"] svg{transform:translateY(-1px) scale(1.12)}
 .donut .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .donut .mid small{margin:0 0 4px}
 .dbig{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
-.fab{position:fixed;right:18px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#0F4C63,#12A07A);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,76,99,.4);z-index:6;cursor:pointer;transition:transform .2s}
+.fab{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#0F4C63,#12A07A);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,76,99,.4);z-index:6;cursor:pointer;transition:transform .2s}
 .fab:active{transform:scale(.92)}
 .fab svg{width:26px;height:26px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
 .fab.off{display:none}
